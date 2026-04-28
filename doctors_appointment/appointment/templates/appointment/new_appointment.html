@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Appointment</title>
+</head>
+<body>
+    {% extends 'appointment/base.html' %}
+
+    {% block title %}New Appointment{% endblock %}
+    
+    {% block content %}
+    <h1>New Appointment</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            <label for="doctor" style="display: block;">Select Doctor:</label>
+            <select name="doctor" id="doctor" style="width: 100%; padding: 8px; margin-top: 5px;">
+                {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">{{ doctor.name }} - {{ doctor.specialization }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="patient_name" style="display: block;">Patient Name:</label>
+            <input type="text" id="patient_name" name="patient_name" required style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="patient_age" style="display: block;">Patient Age:</label>
+            <input type="number" id="patient_age" name="patient_age" required style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="patient_gender" style="display: block;">Patient Gender:</label>
+            <input type="text" id="patient_gender" name="patient_gender" required style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="date" style="display: block;">Date:</label>
+            <input type="date" id="date" name="date" style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="time" style="display: block;">Time:</label>
+            <input type="time" id="time" name="time" style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+    
+        <div style="margin-bottom: 15px;">
+            <label for="reason" style="display: block;">Reason:</label>
+            <textarea id="reason" name="reason" style="width: 100%; padding: 8px; margin-top: 5px;"></textarea>
+        </div>
+    
+        <button type="submit" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer;">Book Appointment</button>
+    </form>
+    
+    <p><a href="{% url 'home' %}" style="margin-top: 20px; display: inline-block;">Back to Home</a></p>
+    {% endblock %}
+    
+</body>
+</html>

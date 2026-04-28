@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Detail</title>
+</head>
+<body>
+    {% extends 'appointment/base.html' %} 
+    {% block title %}Appointment Detail{% endblock %} 
+    {% block content %} 
+    <h1>Appointment Detail</h1> 
+    <p><strong>Doctor:</strong> {{ appointment.doctor.name }}</p> 
+    <p><strong>Patient:</strong> {{ appointment.patient.name }}</p> 
+    <p><strong>Date:</strong> {{ appointment.date }}</p> 
+    <p><strong>Time:</strong> {{ appointment.time }}</p> 
+    <p><strong>Reason:</strong> {{ appointment.reason }}</p> 
+    <p><strong>Status:</strong> {{ appointment.status }}</p> 
+    <p><a href="{% url 'index' %}">Back to Appointments</a></p>
+    {% endblock %}
+    <a href="{% url 'edit_appointment' appointment.id %}">Edit Appointment</a>
+    <form method="post" action="{% url 'delete_appointment' appointment.id %}">
+        {% csrf_token %}
+        <button type="submit">Delete Appointment</button>
+    </form>
+</body>
+</html>

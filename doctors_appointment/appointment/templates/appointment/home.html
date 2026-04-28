@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+    {% extends 'appointment/base.html' %}
+    {% block title %}Home{% endblock %} 
+    {% block content %}
+    <h1>Welcome to the Appointment System</h1>
+    <h2>Doctors</h2>
+    <ul>
+        {% for doctor in doctors %}
+        <li>
+            <a href="{% url 'doctor_profile' doctor_id=doctor.id %}">{{ doctor.name }}</a>
+            - {{ doctor.specialization }}
+            - <a href="{% url 'new_appointment' %}?doctor={{ doctor.id }}">Book Appointment</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endblock %}
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'account_logout' %}">Logout</a></p>
+        <p><a href="{% url 'index' %}">View Appointments</a></p>
+    {% else %}
+        <p><a href="{% url 'account_login' %}">Login</a> or <a href="{% url 'account_signup' %}">Signup</a></p>
+    {% endif %}
+</body>
+</html>

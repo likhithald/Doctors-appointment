@@ -1,0 +1,25 @@
+<h1>Appointments</h1>
+<a href="{% url 'appointment_create' %}">Book Appointment</a>
+<ul>
+    {% for appointment in appointments %}
+        <li>{{ appointment.patient_name }} with Dr. {{ appointment.doctor.name }} on {{ appointment.date }} at {{ appointment.time }}
+            <a href="{% url 'appointment_delete' appointment.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+appointment_form.html
+
+<h1>Book Appointment</h1>
+<form method="post">
+    {% csrf_token %}
+    <select name="doctor" required>
+        {% for doctor in doctors %}
+            <option value="{{ doctor.id }}">{{ doctor.name }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="patient_name" placeholder="Patient Name" required>
+    <input type="date" name="date" required>
+    <input type="time" name="time" required>
+    <button type="submit">Book</button>
+</form>

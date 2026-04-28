@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Doctors</title>
+</head>
+<body>
+    <h1>Manage Doctors</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Doctor</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<h1>Doctors</h1>
+<a href="{% url 'doctor_create' %}">Add Doctor</a>
+<ul>
+    {% for doctor in doctors %}
+        <li>{{ doctor.name }} ({{ doctor.specialization }})
+            <a href="{% url 'doctor_delete' doctor.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+doctor_form.html
+
+<h1>Add Doctor</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="specialization" placeholder="Specialization" required>
+    <button type="submit">Save</button>
+</form>

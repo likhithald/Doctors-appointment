@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Profile</title>
+</head>
+<body>
+    {% extends 'appointment/base.html' %} 
+    {% block title %}Doctor Profile{% endblock %} 
+    {% block content %}
+    <h1>Doctor Profile: {{ doctor.name }}</h1>
+    <p>Specialization: {{ doctor.specialization }}</p>
+    <p>Profile: {{ doctor.profile }}</p>
+    <a href="{% url 'new_appointment' %}?doctor={{ doctor.id }}">Book Appointment</a>
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+    {% endblock %}
+</body>
+</html>
